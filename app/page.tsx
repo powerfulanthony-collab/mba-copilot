@@ -726,7 +726,7 @@ export default function Home() {
     <PasswordGate>
       <div className="flex flex-col h-screen">
         {diagnostics && !diagnostics.ok && <SetupDiagnostics result={diagnostics} />}
-        <div className="flex flex-1 min-h-0 bg-slate-50">
+        <div className="flex flex-1 min-h-0 bg-gradient-to-br from-columbia-50 via-white to-columbia-50">
         {/* Error Banner */}
         {error && (
           <div className="fixed top-0 left-0 right-0 z-50 bg-red-500 text-white px-4 py-2 text-center text-sm">
@@ -748,7 +748,7 @@ export default function Home() {
 
         {/* Sidebar */}
         <aside
-          className="bg-white border-r border-slate-200 flex flex-col overflow-hidden flex-shrink-0 relative"
+          className="bg-white/90 border-r border-columbia-100 flex flex-col overflow-hidden flex-shrink-0 relative"
           style={{
             width: sidebarOpen ? `${sidebarWidth}px` : '0px',
             transition: isResizing ? 'none' : 'width 0.3s'
@@ -756,7 +756,7 @@ export default function Home() {
         >
           <div className="p-4 border-b border-slate-200">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-slate-800">Documents</h2>
+              <div><p className="text-xs font-semibold uppercase tracking-widest text-columbia-600 mb-1">Study library</p><h2 className="text-lg font-semibold text-slate-800">Your documents</h2></div>
               <button
                 onClick={() => setSidebarOpen(false)}
                 className="p-1 hover:bg-slate-100 rounded lg:hidden"
@@ -768,8 +768,8 @@ export default function Home() {
             {/* Upload Area */}
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors
-                ${isDragActive ? 'border-columbia-500 bg-columbia-50' : 'border-slate-300 hover:border-columbia-400 hover:bg-slate-50'}
+              className={`border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition-colors
+                ${isDragActive ? 'border-columbia-500 bg-columbia-50' : 'border-columbia-200 bg-columbia-50/50 hover:border-columbia-400 hover:bg-columbia-50'}
                 ${uploadsOff ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <input {...getInputProps()} />
@@ -855,7 +855,7 @@ export default function Home() {
         {/* Main Chat Area */}
         <main className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 flex items-center gap-4">
+          <header className="bg-white/90 border-b border-columbia-100 px-4 sm:px-6 py-5 flex items-center gap-3 sm:gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
@@ -864,7 +864,7 @@ export default function Home() {
               <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex-1">
-              <h1 className="text-lg sm:text-xl font-semibold text-slate-800">Anthony&apos;s MBA Copilot</h1>
+              <p className="text-xs uppercase tracking-widest font-semibold text-columbia-600 mb-1">Learn · Connect · Apply</p><h1 className="text-lg sm:text-xl font-semibold text-slate-800">Anthony&apos;s MBA Copilot</h1>
               <div className="flex items-center gap-3">
                 <p className="text-sm text-slate-500 hidden sm:block">
                   Searching {searchScope}
@@ -1030,9 +1030,10 @@ export default function Home() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-slate-200 bg-white p-4">
-            <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-3">
+          <div className="border-t border-columbia-100 bg-white/80 p-4 sm:p-5">
+            <form onSubmit={handleSubmit} className="max-w-3xl mx-auto flex gap-2 bg-white border border-columbia-200 rounded-2xl p-2 shadow-sm focus-within:ring-2 focus-within:ring-columbia-300">
               <input
+                aria-label="Ask a question about your documents"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -1045,7 +1046,7 @@ export default function Home() {
                         ? 'No documents ticked: tick one in the sidebar to search it...'
                         : `Ask about ${searchScope}...`
                 }
-                className="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-columbia-500 focus:border-transparent transition-shadow"
+                className="min-w-0 flex-1 px-3 py-3 bg-transparent rounded-xl focus:outline-none"
                 disabled={isLoading}
               />
               <button
@@ -1057,6 +1058,7 @@ export default function Home() {
                 <Send className="w-5 h-5" />
               </button>
             </form>
+            <p className="text-center text-xs text-slate-500 mt-3">Ground your thinking in your readings. Check Sources Used to explore the evidence.</p>
           </div>
         </main>
         </div>
