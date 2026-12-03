@@ -864,7 +864,7 @@ export default function Home() {
               <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-semibold text-slate-800">MBA Copilot</h1>
+              <h1 className="text-lg sm:text-xl font-semibold text-slate-800">Anthony&apos;s MBA Copilot</h1>
               <div className="flex items-center gap-3">
                 <p className="text-sm text-slate-500 hidden sm:block">
                   Searching {searchScope}
@@ -918,21 +918,22 @@ export default function Home() {
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 ? (
-              <div className="max-w-2xl mx-auto text-center py-8 sm:py-12">
+              <div className="max-w-2xl mx-auto text-center my-4 sm:my-8 p-6 sm:p-10 rounded-3xl border border-columbia-100 bg-gradient-to-br from-columbia-100 via-white to-columbia-50 shadow-sm">
+                <p className="text-xs font-semibold tracking-widest uppercase text-columbia-600 mb-5">Anthony&apos;s study space</p>
                 <Sparkles className="w-12 h-12 mx-auto mb-4 text-columbia-500" />
                 <h2 className="text-2xl font-semibold text-slate-800 mb-2">
-                  Welcome to MBA Copilot
+                  Your next insight starts here.
                 </h2>
                 <p className="text-slate-600 mb-8">
-                  Upload your course materials and ask questions. I&apos;ll help you understand
-                  concepts, summarize readings, and prepare for discussions.
+                  Turn your course materials into clearer thinking. Upload your readings,
+                  explore key concepts, and arrive ready for class.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {suggestedQuestions.map((q, i) => (
                     <button
                       key={i}
                       onClick={() => setInput(q)}
-                      className="p-3 text-left text-sm text-slate-600 bg-white border border-slate-200 rounded-lg hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
+                      className="p-4 text-left text-sm text-slate-700 bg-white border border-columbia-100 rounded-xl shadow-sm hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
                     >
                       {q}
                     </button>
